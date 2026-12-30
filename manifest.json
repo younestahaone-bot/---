@@ -1,0 +1,14 @@
+{
+  "id": "baraem-al-iman-kids-app",
+  "name": "براعم الإيمان",
+  "short_name": "براعم الإيمان",
+  "description": "تطبيق براعم الإيمان للأطفال — الحروف والأرقام، المصحف الملوّن، اعرف دينك، قصص القرآن، الأذكار، سبحتي، المسابقات، والألعاب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2196F3",
+  "theme_color": "#2196F3"
+}

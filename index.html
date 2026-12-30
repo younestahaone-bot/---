@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <meta name="theme-color" content="#2196F3">
+  <meta name="description" content="تطبيق براعم الإيمان - عالم المسلم الصغير للقرآن، الحروف العربية، المسابقات، الأذكار، الصلاة، الوضوء، قصص الأنبياء، والأخلاق الجميلة.">
+  <title>براعم الإيمان - زاد المسلم الصغير</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body class="is-splash">
+
+  <!-- شاشة الترحيب الرئيسية -->
+  <div id="splash-screen" class="splash-screen" role="region" aria-label="شاشة الترحيب">
+    <img src="images/welcome.jpg" alt="أهلاً بك معنا في تطبيق براعم الإيمان" class="splash-img">
+    <div class="splash-actions">
+      <button type="button" class="splash-start-btn" onclick="KidsApp.enterApp()">هَيَّا نَبْدَأ! 🚀</button>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="header-brand" onclick="KidsApp.showScreen('home-screen')" style="cursor:pointer;">
+      <div class="brand-logo">🕌</div>
+      <div>
+        <h1 class="header-title">براعم الإيمان</h1>
+        <div class="header-sub">نتعلّم ونمرح بنور القرآن</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="star-pill" onclick="KidsApp.showScreen('badges-screen')" aria-label="إنجازاتي">⭐ <span id="stars-count">٠</span></button>
+      <button type="button" class="icon-btn" onclick="KidsApp.toggleNight()" aria-label="الوضع الليلي">🌙</button>
+      <button type="button" class="icon-btn" onclick="KidsApp.showScreen('parent-screen')" aria-label="ركن ولي الأمر">🔒</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- 1. الشاشة الرئيسية بالصور التسعة المرتبة حسب الأولوية -->
+    <section id="home-screen" class="screen active">
+      <div id="first-sync-banner" class="sync-banner" style="display:none;">
+        <div style="font-weight:800; font-size:14.5px; color:#0F3D66; margin-bottom:4px;">📥 تنزيل القرآن والصوتيات للعمل بدون إنترنت</div>
+        <div id="offline-sync-status" style="font-size:12px; color:#334155; margin-bottom:8px;">نزّل صفحات المصحف وصوت الحصري المعلّم مرة واحدة ليشتغل التطبيق كله بدون نت!</div>
+        <div class="progress-track" style="margin-bottom:8px;"><div id="offline-sync-bar" class="progress-fill" style="width:0%;"></div></div>
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="big-btn" style="font-size:12.5px; padding:8px;" onclick="OfflineSync.startSync('amma')">تنزيل جزء عمّ + الفاتحة</button>
+          <button type="button" class="big-btn gold" style="font-size:12.5px; padding:8px;" onclick="OfflineSync.startSync('all')">تنزيل عمّ وتبارك كاملين</button>
+        </div>
+        <div style="display:flex; justify-content:center; gap:10px; margin-top:6px;">
+          <button type="button" id="offline-sync-cancel" class="pin-forgot-btn" style="display:none; color:#DC2626;" onclick="OfflineSync.cancelSync()">⏹ إيقاف مؤقت</button>
+          <button type="button" class="pin-forgot-btn" onclick="OfflineSync.dismissBanner()">لاحقاً</button>
+        </div>
+      </div>
+      <div class="art-grid">
+        <!-- ١. هيّا بنا نتعلّم -->
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('learn-hub-screen')" aria-label="هيّا بنا نتعلّم">
+          <img data-sec-img="sec-learn" data-default-src="images/sec-learn.jpg" src="images/sec-learn.jpg" alt="هيّا بنا نتعلّم">
+        </button>
+        <!-- ٢. معلّم القرآن -->
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('quran-hub-screen')" aria-label="معلّم القرآن">
+          <img data-sec-img="sec-quran" data-default-src="images/sec-quran.jpg" src="images/sec-quran.jpg" alt="معلّم القرآن">
+        </button>
+        <!-- ٣. اعرف دينك -->
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('deen-hub-screen')" aria-label="اعرف دينك">
+          <img data-sec-img="sec-deen" data-default-src="images/sec-deen.jpg" src="images/sec-deen.jpg" alt="اعرف دينك">
+        </button>
+        <!-- ٤. قصص القرآن -->
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('stories-screen')" aria-label="قصص القرآن">
+          <img data-sec-img="sec-stories" data-default-src="images/sec-stories.jpg" src="images/sec-stories.jpg" alt="قصص القرآن">
+        </button>
+        <!-- ٥. ذكري وتسبيحي -->
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('adhkar-screen')" aria-label="ذكري وتسبيحي">
+          <img data-sec-img="sec-dhikr" data-default-src="images/sec-dhikr.jpg" src="images/sec-dhikr.jpg" alt="ذكري وتسبيحي">
+        </button>
+        <!-- ٦. مهامي اليومية -->
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('tasks-screen')" aria-label="مهامي اليومية">
+          <img data-sec-img="sec-tasks" data-default-src="images/sec-tasks.jpg" src="images/sec-tasks.jpg" alt="مهامي اليومية">
+        </button>
+        <!-- ٧. كنوز المعرفة -->
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('knowledge-hub-screen')" aria-label="كنوز المعرفة">
+          <img data-sec-img="sec-knowledge" data-default-src="images/sec-knowledge.jpg" src="images/sec-knowledge.jpg" alt="كنوز المعرفة">
+        </button>
+        <!-- ٨. أسئلة ومسابقات -->
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('quiz-hub-screen')" aria-label="أسئلة ومسابقات">
+          <img data-sec-img="sec-quiz" data-default-src="images/sec-quiz.jpg" src="images/sec-quiz.jpg" alt="أسئلة ومسابقات">
+        </button>
+        <!-- ٩. ألغاز وألعاب -->
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('games-hub-screen')" aria-label="ألغاز وألعاب">
+          <img data-sec-img="sec-games" data-default-src="images/sec-games.jpg" src="images/sec-games.jpg" alt="ألغاز وألعاب">
+        </button>
+        <!-- ١٠. أناشيد إسلامية -->
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('nasheed-screen')" aria-label="أناشيد إسلامية">
+          <img data-sec-img="sec-nasheed" data-default-src="images/sec-nasheed.jpg" src="images/sec-nasheed.jpg" alt="أناشيد إسلامية">
+        </button>
+      </div>
+      <div id="custom-sections-grid" class="art-grid" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- مركز ١: هيّا بنا نتعلّم -->
+    <section id="learn-hub-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 class="sub-title">هيّا بنا نتعلّم</h2>
+      </div>
+      <div class="art-grid">
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('letters-screen')" aria-label="الحروف العربية">
+          <img src="images/learn-ar-letters.jpg" alt="هيّا نتعلّم الحروف العربية">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openLearnTopic('en_letters')" aria-label="الحروف الإنجليزية">
+          <img src="images/learn-en-letters.jpg" alt="هيّا نتعلّم الحروف الإنجليزية">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openLearnTopic('ar_numbers')" aria-label="الأرقام العربية">
+          <img src="images/learn-ar-numbers.jpg" alt="هيّا نتعلّم الأرقام العربية">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openLearnTopic('en_numbers')" aria-label="الأرقام الإنجليزية">
+          <img src="images/learn-en-numbers.jpg" alt="هيّا نتعلّم الأرقام الإنجليزية">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openLearnTopic('colors')" aria-label="الألوان">
+          <img src="images/learn-colors.jpg" alt="هيّا نتعرّف على الألوان">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openLearnTopic('shapes')" aria-label="الأشكال">
+          <img src="images/learn-shapes.jpg" alt="هيّا نتعرّف على الأشكال">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openLearnTopic('fruits')" aria-label="الفواكه">
+          <img src="images/learn-fruits.jpg" alt="هيّا نتعرّف على الفواكه">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openLearnTopic('animals')" aria-label="الحيوانات والطيور">
+          <img src="images/learn-animals.jpg" alt="هيّا نتعرّف على الحيوانات والطيور">
+        </button>
+      </div>
+      <div id="lib-slot-learn"></div>
+    </section>
+
+    <!-- شاشة عرض فروع هيّا بنا نتعلّم -->
+    <section id="learn-topic-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('learn-hub-screen')">➔ رجوع</button>
+        <h2 id="learn-topic-title" class="sub-title">هيّا بنا نتعلّم</h2>
+      </div>
+      <div id="learn-topic-body"></div>
+    </section>
+
+    <!-- مركز ٢: معلّم القرآن -->
+    <section id="quran-hub-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 class="sub-title">معلّم القرآن</h2>
+      </div>
+      <div class="art-grid">
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('kids-mushaf-screen')" aria-label="المصحف الملوّن">
+          <img src="images/quran-mushaf.jpg" alt="المصحف الملوّن">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('tasmee-screen')" aria-label="اختبر حفظك">
+          <img src="images/quran-tasmee.jpg" alt="اختبر حفظك">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('hifz-screen')" aria-label="لعبة الكلمات">
+          <img src="images/quran-words.jpg" alt="لعبة الكلمات">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.showScreen('tajweed-screen')" aria-label="التجويد البسيط">
+          <img src="images/quran-tajweed.jpg" alt="التجويد البسيط">
+        </button>
+      </div>
+      <div id="lib-slot-quran"></div>
+    </section>
+
+    <!-- المصحف الملوّن (جزء عمّ + جزء تبارك + الفاتحة) + الحصري المعلّم -->
+    <section id="kids-mushaf-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('quran-hub-screen')">➔ رجوع</button>
+        <h2 class="sub-title">المصحف الملوّن</h2>
+      </div>
+      <select id="km-surah-select" class="parent-select" style="margin-bottom:8px;" onchange="QuranTeacher.jumpToSurahPage(this.value)"></select>
+      <div class="km-toolbar">
+        <button type="button" id="km-labels-btn" class="km-mini-btn" onclick="QuranTeacher.toggleLabels()">الأحكام</button>
+        <button type="button" class="km-mini-btn" onclick="QuranTeacher.toggleLegend()">🎨 الألوان</button>
+        <button type="button" id="km-font-btn" class="km-mini-btn" onclick="QuranTeacher.cycleFont()">خط ٢٢</button>
+      </div>
+      <div id="km-legend" class="km-legend"></div>
+      <div id="km-page-frame" class="km-page-frame"></div>
+      <div class="km-audio-bar">
+        <div id="km-audio-status" class="km-audio-status">اضغط على أي آية ليقرأها الحصري المعلّم وتردّد وراءه 🎧</div>
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" id="km-play-page-btn" class="big-btn" onclick="QuranTeacher.playPage()">▶ تشغيل الصفحة</button>
+          <button type="button" id="km-repeat-btn" class="big-btn soft" style="max-width:120px;" onclick="QuranTeacher.cycleRepeat()">تكرار ١×</button>
+        </div>
+      </div>
+      <div class="km-nav-row">
+        <button type="button" id="km-prev-btn" class="back-btn" onclick="QuranTeacher.stepPage(-1)">الصفحة السابقة</button>
+        <span id="km-page-label" style="font-weight:800; color:var(--emerald); font-size:14px;">صفحة ٦٠٤</span>
+        <button type="button" id="km-next-btn" class="back-btn" onclick="QuranTeacher.stepPage(1)">الصفحة التالية</button>
+      </div>
+    </section>
+
+    <!-- اختبر حفظك بالميكروفون (متسامح مع المدود والتنفس) -->
+    <section id="tasmee-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('quran-hub-screen')">➔ رجوع</button>
+        <h2 class="sub-title">اختبر حفظك بالميكروفون</h2>
+      </div>
+      <select id="ts-surah-select" class="parent-select" style="margin-bottom:8px;" onchange="QuranTeacher.initTasmeeScreen(this.value)"></select>
+      <div id="ts-stats" style="text-align:center; font-weight:800; font-size:13.5px; color:var(--emerald); margin-bottom:4px;"></div>
+      <div id="ts-words-box" class="ts-words-box"></div>
+      <div id="ts-heard" class="ts-heard">اضغط «ابدأ القراءة» واقرأ بهدوء ووضوح...</div>
+      <div class="btn-row">
+        <button type="button" id="ts-mic-btn" class="big-btn" onclick="QuranTeacher.toggleTasmeeMic()">🎤 ابدأ القراءة</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="big-btn soft" onclick="QuranTeacher.peekNextWord()">👁 أظهر الكلمة</button>
+        <button type="button" class="big-btn gold" onclick="QuranTeacher.hearCurrentTasmeeAyah()">🎧 اسمع الحصري</button>
+      </div>
+    </section>
+
+    <!-- مركز ٣: اعرف دينك -->
+    <section id="deen-hub-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 class="sub-title">اعرف دينك</h2>
+      </div>
+      <div class="art-grid">
+        <button type="button" class="art-card" onclick="KidsApp.openDeenTopic('islam')" aria-label="أركان الإسلام">
+          <img src="images/deen-islam.jpg" alt="أركان الإسلام">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openDeenTopic('iman')" aria-label="أركان الإيمان">
+          <img src="images/deen-iman.jpg" alt="أركان الإيمان">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openDeenTopic('wudu')" aria-label="تعلّم الوضوء">
+          <img src="images/deen-wudu.jpg" alt="تعلّم الوضوء">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openDeenTopic('prayer')" aria-label="تعلّم الصلاة">
+          <img src="images/deen-prayer.jpg" alt="تعلّم الصلاة">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openDeenTopic('manners')" aria-label="أخلاق المسلم">
+          <img src="images/deen-manners.jpg" alt="أخلاق المسلم">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openDeenTopic('events')" aria-label="الأعياد والمناسبات">
+          <img src="images/deen-events.jpg" alt="الأعياد والمناسبات">
+        </button>
+      </div>
+      <div id="lib-slot-deen"></div>
+    </section>
+
+    <!-- شاشة عرض فروع اعرف دينك -->
+    <section id="deen-topic-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('deen-hub-screen')">➔ رجوع</button>
+        <h2 id="deen-topic-title" class="sub-title">اعرف دينك</h2>
+      </div>
+      <div id="deen-topic-body"></div>
+    </section>
+
+    <!-- مركز ٧: كنوز المعرفة (4 أقسام) -->
+    <section id="knowledge-hub-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 class="sub-title">كنوز المعرفة</h2>
+      </div>
+      <div class="hub-grid">
+        <button type="button" class="hub-card" style="--tint:#FEF3C7;" onclick="KidsApp.openKnowledgeTopic('hadith')">
+          <span class="hub-ico">📜</span>
+          <span class="hub-name">أحاديث الرسول ﷺ</span>
+          <span class="hub-desc">احفظ وطبّق كلام نبينا</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#F3E8FF;" onclick="KidsApp.showScreen('asma-screen')">
+          <span class="hub-ico">✨</span>
+          <span class="hub-name">أسماء الله الحسنى</span>
+          <span class="hub-desc">بطاقات ملونة وسهلة</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#DCFCE7;" onclick="KidsApp.openKnowledgeTopic('lesson')">
+          <span class="hub-ico">📖</span>
+          <span class="hub-name">قصة وعبرة</span>
+          <span class="hub-desc">مواقف قصيرة ومفيدة</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#E0F2FE;" onclick="KidsApp.openKnowledgeTopic('fact')">
+          <span class="hub-ico">💡</span>
+          <span class="hub-name">معلومة جديدة</span>
+          <span class="hub-desc">معلومات شيّقة للصغار</span>
+        </button>
+      </div>
+      <div id="lib-slot-knowledge"></div>
+    </section>
+
+    <!-- شاشة عرض فروع كنوز المعرفة -->
+    <section id="knowledge-topic-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('knowledge-hub-screen')">➔ رجوع</button>
+        <h2 id="knowledge-topic-title" class="sub-title">كنوز المعرفة</h2>
+      </div>
+      <div id="knowledge-topic-list"></div>
+    </section>
+
+    <!-- مركز ٩: ألغاز وألعاب (6 ألعاب خفيفة أوفلاين) -->
+    <section id="games-hub-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 class="sub-title">ألغاز وألعاب 🎮</h2>
+      </div>
+      <div id="games-cards-hub" class="hub-grid">
+        <button type="button" class="hub-card" style="--tint:#FEF3C7;" onclick="KidsGames.openGame('puzzle')">
+          <span class="hub-ico">🧩</span>
+          <span class="hub-name">الحرف الناقص</span>
+          <span class="hub-desc">خمّن الحرف الأول</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#E0F2FE;" onclick="KidsGames.openGame('memory')">
+          <span class="hub-ico">🃏</span>
+          <span class="hub-name">تطابق الذاكرة</span>
+          <span class="hub-desc">اعثر على الأزواج</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#DCFCE7;" onclick="KidsGames.openGame('math')">
+          <span class="hub-ico">🔢</span>
+          <span class="hub-name">سباق الحساب</span>
+          <span class="hub-desc">جمع وطرح ممتع</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#FCE7F3;" onclick="KidsGames.openGame('colors')">
+          <span class="hub-ico">🎨</span>
+          <span class="hub-name">أين اللون؟</span>
+          <span class="hub-desc">اختر اللون الصحيح</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#EDE9FE;" onclick="KidsGames.openGame('xo')">
+          <span class="hub-ico">⭕</span>
+          <span class="hub-name">النجمة والهلال</span>
+          <span class="hub-desc">لعبة X O اللطيفة</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#FFEDD5;" onclick="KidsGames.openGame('count')">
+          <span class="hub-ico">🧺</span>
+          <span class="hub-name">عدّ الفواكه</span>
+          <span class="hub-desc">عُدّ واختر الرقم</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#DBEAFE;" onclick="KidsGames.openGame('catch')">
+          <span class="hub-ico">🍎</span>
+          <span class="hub-name">التقاط النجوم</span>
+          <span class="hub-desc">اجمع التفاح والنجوم</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#FCE7F3;" onclick="KidsGames.openGame('paint')">
+          <span class="hub-ico">🖌️</span>
+          <span class="hub-name">لوحة الرسم</span>
+          <span class="hub-desc">ارسم ولوّن بحرية</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#FEF3C7;" onclick="KidsGames.openGame('breaker')">
+          <span class="hub-ico">🧱</span>
+          <span class="hub-name">تحطيم الطوب</span>
+          <span class="hub-desc">اكسر كل الألوان</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#E0F2FE;" onclick="KidsGames.openGame('bubbles')">
+          <span class="hub-ico">🫧</span>
+          <span class="hub-name">فرقعة الفقاعات</span>
+          <span class="hub-desc">سباق سريع وممتع</span>
+        </button>
+      </div>
+      <div id="games-stage-wrap" class="game-fs-overlay" style="display:none;">
+        <div class="game-fs-header">
+          <button type="button" id="games-stage-back" class="mv-close-btn" onclick="KidsGames.backToGamesHub()">➔ خروج من اللعبة</button>
+          <span id="game-fs-title" class="mv-title">لعبة</span>
+        </div>
+        <div class="game-fs-body">
+          <div id="game-active-box" class="game-fs-box"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- شاشة عرض أي قسم جديد أضافه ولي الأمر -->
+    <section id="custom-section-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 id="custom-section-title" class="sub-title">قسم مخصّص</h2>
+      </div>
+      <div id="custom-section-desc" class="kid-card" style="text-align:center; display:none;"></div>
+      <div id="lib-slot-custom-section"></div>
+    </section>
+
+    <!-- مركز ١٠: أناشيد إسلامية (١٠ أناشيد + أناشيد أوفلاين من ولي الأمر) -->
+    <section id="nasheed-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 class="sub-title">أناشيد إسلامية 🎵</h2>
+      </div>
+      <div id="lib-slot-nasheed"></div>
+      <div id="nasheed-list"></div>
+    </section>
+
+    <!-- 2. المصحف الصغير -->
+    <section id="quran-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('quran-hub-screen')">➔ رجوع</button>
+        <h2 class="sub-title">المصحف الصغير</h2>
+      </div>
+      <div id="quran-surah-pills" class="pill-row"></div>
+      <div id="quran-body" class="kid-card"></div>
+    </section>
+
+    <!-- 3. التجويد البسيط -->
+    <section id="tajweed-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('quran-hub-screen')">➔ رجوع</button>
+        <h2 class="sub-title">التجويد البسيط</h2>
+      </div>
+      <div id="tajweed-list"></div>
+    </section>
+
+    <!-- 4. لعبة الحفظ اللطيفة -->
+    <section id="hifz-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('quran-hub-screen')">➔ رجوع</button>
+        <h2 class="sub-title">لعبة الحفظ</h2>
+      </div>
+      <div id="hifz-surah-pills" class="pill-row"></div>
+      <div class="kid-card" style="text-align:center;">
+        <div id="hifz-meta" style="font-weight:800; color:var(--emerald); margin-bottom:6px;"></div>
+        <div style="font-size:12.5px; color:var(--muted);">اضغط على المربعات الذهبية لتكشف الكلمة وتتأكد من حفظك!</div>
+        <div id="hifz-tiles" class="hifz-words"></div>
+        <div class="btn-row">
+          <button type="button" class="big-btn soft" onclick="KidsApp.listenHifzAyah()">🎧 اسمع الآية</button>
+          <button type="button" class="big-btn soft" onclick="KidsApp.revealAllHifz()">👁 اكشف الكل</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="big-btn gold" onclick="KidsApp.nextHifzAyah()">قرأتها صح! التالي ⭐</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. لوحة الصلوات الخمس -->
+    <section id="prayer-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('deen-hub-screen')">➔ رجوع</button>
+        <h2 class="sub-title">لوحة الصلوات الخمس</h2>
+      </div>
+      <div class="kid-card" style="text-align:center;">
+        <div id="prayer-progress" style="font-weight:800; font-size:15px; color:var(--emerald); margin-bottom:10px;"></div>
+        <div id="prayer-tracker-grid" class="prayer-grid"></div>
+        <p style="font-size:12.5px; color:var(--muted); margin:12px 0 0;">اضغط على كل صلاة تصليها اليوم لتأخذ نجمة 🌟</p>
+      </div>
+    </section>
+
+    <!-- 6. مركز ذكري وتسبيحي (6 أقسام) -->
+    <section id="adhkar-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 class="sub-title">ذكري وتسبيحي</h2>
+      </div>
+      <div class="hub-grid dhikr-hub-grid">
+        <button type="button" class="hub-card" style="--tint:#FEF3C7;" onclick="KidsApp.openAdhkarCat('morning')">
+          <span class="hub-ico">🌅</span>
+          <span class="hub-name">أذكار الصباح</span>
+          <span class="hub-desc">بداية يومنا بذكر الله</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#EDE9FE;" onclick="KidsApp.openAdhkarCat('evening')">
+          <span class="hub-ico">🌇</span>
+          <span class="hub-name">أذكار المساء</span>
+          <span class="hub-desc">حصننا في المساء</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#DBEAFE;" onclick="KidsApp.openAdhkarCat('sleep')">
+          <span class="hub-ico">🌙</span>
+          <span class="hub-name">أذكار النوم</span>
+          <span class="hub-desc">قبل أن ننام بأمان</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#DCFCE7;" onclick="KidsApp.openAdhkarCat('misc')">
+          <span class="hub-ico">🌸</span>
+          <span class="hub-name">أذكار متنوعة</span>
+          <span class="hub-desc">أدعية وأذكار جميلة</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#FFEDD5;" onclick="KidsApp.openAdhkarCat('daily')">
+          <span class="hub-ico">☀️</span>
+          <span class="hub-name">الذكر اليومي</span>
+          <span class="hub-desc">الأكل والخروج والمسجد</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#FFE4E6;" onclick="KidsApp.showScreen('subhati-screen')">
+          <span class="hub-ico">🍎</span>
+          <span class="hub-name">سبحتي</span>
+          <span class="hub-desc">سلة الـ ١٠٠ تفاحة</span>
+        </button>
+      </div>
+      <div id="lib-slot-dhikr"></div>
+    </section>
+
+    <!-- شاشة مستقلة لكل قسم من أقسام الأذكار -->
+    <section id="adhkar-cat-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('adhkar-screen')">➔ رجوع</button>
+        <h2 id="adhkar-cat-title" class="sub-title">أذكار</h2>
+      </div>
+      <div id="adhkar-cat-list"></div>
+    </section>
+
+    <!-- شاشة سبحتي: سلتان و١٠٠ تفاحة -->
+    <section id="subhati-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('adhkar-screen')">➔ رجوع</button>
+        <h2 class="sub-title">سبحتي 🍎</h2>
+      </div>
+      <div class="kid-card" style="padding:12px;">
+        <div id="subhati-active-phrase" class="subhati-phrase-banner">سُبْحَانَ اللَّهِ</div>
+        <div class="subhati-hint">اضغط على سلة التفاح أو اسحب تفاحة إلى السلة الثانية لتسمع الذكر وتسبّح!</div>
+
+        <div class="baskets-arena">
+          <div id="basket-source" class="apple-basket source" onclick="KidsApp.moveOneApple()" role="button" tabindex="0" aria-label="سلة التفاح">
+            <div class="basket-header">
+              <span>🧺 سلة التفاح</span>
+              <span id="basket-src-count" class="basket-badge">١٠٠</span>
+            </div>
+            <div id="basket-src-apples" class="basket-apples"></div>
+          </div>
+
+          <div class="basket-arrow" aria-hidden="true">⬅️</div>
+
+          <div id="basket-target" class="apple-basket target" aria-label="سلة التسبيح">
+            <div class="basket-header">
+              <span>🧺 سلة تسبيحي</span>
+              <span id="basket-dst-count" class="basket-badge done">٠</span>
+            </div>
+            <div id="basket-dst-apples" class="basket-apples"></div>
+          </div>
+        </div>
+
+        <div class="subhati-phrases-wrap" id="subhati-phrases"></div>
+
+        <div class="btn-row" style="margin-top:10px;">
+          <button type="button" class="big-btn" onclick="KidsApp.moveOneApple()">🍎 انقل تفاحة وسبّح</button>
+          <button type="button" class="big-btn soft" style="max-width:135px;" onclick="KidsApp.resetAppleBaskets()">🔄 إعادة التعبئة</button>
+        </div>
+        <div class="subhati-total-row">إجمالي تسبيحاتك: <b id="subhati-total-num">٠</b> ✨</div>
+      </div>
+    </section>
+
+    <!-- 7. مهامي اليومية -->
+    <section id="tasks-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 class="sub-title">مهامي اليومية</h2>
+      </div>
+      <div id="tasks-progress-wrap"></div>
+      <div id="tasks-list"></div>
+      <div id="lib-slot-tasks"></div>
+    </section>
+
+    <!-- 8. مركز قصص القرآن بالصور الأربع -->
+    <section id="stories-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 class="sub-title">قصص القرآن</h2>
+      </div>
+      <div class="art-grid">
+        <button type="button" class="art-card" onclick="KidsApp.openStoryCategory('prophets')" aria-label="قصص الأنبياء">
+          <img src="images/stories-prophets.jpg" alt="قصص الأنبياء">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openStoryCategory('animals')" aria-label="قصص الحيوان في القرآن">
+          <img src="images/stories-animals.jpg" alt="قصص الحيوان في القرآن">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openStoryCategory('women')" aria-label="قصص النساء في القرآن">
+          <img src="images/stories-women.jpg" alt="قصص النساء في القرآن">
+        </button>
+        <button type="button" class="art-card" onclick="KidsApp.openStoryCategory('wonders')" aria-label="قصص وعجائب في القرآن">
+          <img src="images/stories-wonders.jpg" alt="قصص وعجائب في القرآن">
+        </button>
+      </div>
+    </section>
+
+    <!-- شاشة عرض قصص كل تصنيف -->
+    <section id="stories-topic-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('stories-screen')">➔ رجوع</button>
+        <h2 id="stories-topic-title" class="sub-title">قصص القرآن</h2>
+      </div>
+      <div id="stories-topic-list"></div>
+      <div id="lib-slot-stories-topic"></div>
+    </section>
+
+    <!-- 9. أسماء الله الحسنى -->
+    <section id="asma-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('knowledge-hub-screen')">➔ رجوع</button>
+        <h2 class="sub-title">أسماء الله الحسنى</h2>
+      </div>
+      <div id="asma-grid" class="asma-grid"></div>
+    </section>
+
+    <!-- 10. الوضوء والأخلاق والمناسبات -->
+    <section id="info-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('deen-hub-screen')">➔ رجوع</button>
+        <h2 class="sub-title">الوضوء والأخلاق والأعياد</h2>
+      </div>
+      <h3 class="group-title">💧 كيف أتوضأ؟</h3>
+      <div id="wudu-list"></div>
+      <h3 class="group-title">❤️ أخلاق المسلم الصغير والصدقة</h3>
+      <div id="manners-list"></div>
+      <h3 class="group-title">🌙 مناسباتنا الهجرية السعيدة</h3>
+      <div id="events-list"></div>
+    </section>
+
+    <!-- 10ب. الحروف العربية والكلمات (هيّا بنا نتعلّم) -->
+    <section id="letters-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('learn-hub-screen')">➔ رجوع</button>
+        <h2 class="sub-title">الحروف العربية</h2>
+      </div>
+      <div id="letters-progress-wrap"></div>
+      <div id="letters-grid" class="letters-grid"></div>
+      <div id="letter-stage" class="kid-card letter-stage"></div>
+    </section>
+
+    <!-- مركز ٨: أسئلة ومسابقات (مقسوم نصفين) -->
+    <section id="quiz-hub-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 class="sub-title">أسئلة ومسابقات</h2>
+      </div>
+      <div class="hub-grid">
+        <button type="button" class="hub-card" style="--tint:#E0F2FE;" onclick="KidsApp.showScreen('quiz-screen')">
+          <span class="hub-ico">❓</span>
+          <span class="hub-name">قسم الأسئلة</span>
+          <span class="hub-desc">أسئلة يومية في الحروف والقرآن والأخلاق</span>
+        </button>
+        <button type="button" class="hub-card" style="--tint:#FEF3C7;" onclick="KidsApp.showScreen('contest-screen')">
+          <span class="hub-ico">🏆</span>
+          <span class="hub-name">قسم المسابقات</span>
+          <span class="hub-desc">مسابقات بجائزة من بابا وماما!</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 10ج. قسم الأسئلة -->
+    <section id="quiz-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('quiz-hub-screen')">➔ رجوع</button>
+        <h2 class="sub-title">قسم الأسئلة ❓</h2>
+      </div>
+      <div id="quiz-body"></div>
+    </section>
+
+    <!-- 10د. قسم المسابقات بجائزة من ولي الأمر -->
+    <section id="contest-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('quiz-hub-screen')">➔ رجوع</button>
+        <h2 class="sub-title">قسم المسابقات 🏆</h2>
+      </div>
+      <div id="contest-body"></div>
+    </section>
+
+    <!-- 11. إنجازاتي -->
+    <section id="badges-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 class="sub-title">إنجازاتي وأوسمتي</h2>
+      </div>
+      <div id="badges-total" class="kid-card" style="text-align:center; font-size:18px; font-weight:800; color:var(--emerald);"></div>
+      <div id="badges-grid" class="badges-grid"></div>
+    </section>
+
+    <!-- 12. ركن ولي الأمر -->
+    <section id="parent-screen" class="screen">
+      <div class="sub-top">
+        <button type="button" class="back-btn" onclick="KidsApp.showScreen('home-screen')">➔ رجوع</button>
+        <h2 class="sub-title">ركن ولي الأمر</h2>
+      </div>
+      <div id="parent-gate" class="kid-card" style="text-align:center;"></div>
+      <div id="parent-panel" style="display:none;">
+        <div id="parent-stats"></div>
+        <div class="kid-card parent-link-row">
+          <div style="font-weight:800; color:var(--emerald);">🎬 تخصيص رابط أنشودة أو كرتون لحرف</div>
+          <p style="font-size:12.5px; color:var(--muted); margin:0;">اختياري: يمكنك وضع رابط يوتيوب مباشر وآمن لأي حرف ليفتح بدلاً من البحث.</p>
+          <select id="parent-letter-select" class="parent-select" onchange="KidsApp.loadParentLetterLink()"></select>
+          <input id="parent-nasheed-url" type="url" class="parent-input" style="font-size:13.5px;" placeholder="رابط أنشودة الحرف (https://...)">
+          <input id="parent-cartoon-url" type="url" class="parent-input" style="font-size:13.5px;" placeholder="رابط كرتون الحرف (https://...)">
+          <button type="button" class="big-btn" onclick="KidsApp.saveParentLetterLinks()">حفظ الروابط للحرف</button>
+        </div>
+        <!-- مكتبة ولي الأمر (أوفلاين بالكامل داخل ذاكرة الهاتف) -->
+        <div class="kid-card parent-link-row" style="border:2px solid var(--emerald-light);">
+          <div style="font-weight:800; color:var(--emerald); font-size:16px;">📚 مكتبة ولي الأمر (تعمل بدون إنترنت)</div>
+          <p style="font-size:12.5px; color:var(--muted); margin:0; line-height:1.6;">
+            أضف كتب PDF أو فيديوهات كرتون أو أناشيد MP3 أو صوراً أو أذكاراً في أي قسم، وتُحفظ داخل ذاكرة التطبيق على الهاتف لتعمل مع طفلك بدون إنترنت.
+          </p>
+          <label class="lib-field-lbl">١) اختر القسم الرئيسي (جميع أقسام التطبيق):</label>
+          <select id="lib-main-cat-select" class="parent-select" onchange="ParentLib.onMainCatChange()"></select>
+          <label class="lib-field-lbl">٢) اختر القسم الفرعي من الداخل:</label>
+          <select id="lib-section-select" class="parent-select" onchange="ParentLib.renderParentList()"></select>
+          <div style="display:flex; gap:8px; align-items:center; justify-content:center; margin:4px 0;">
+            <label style="font-size:12px; font-weight:700; color:var(--muted); cursor:pointer;">
+              <input type="checkbox" id="lib-filter-only" onchange="ParentLib.renderParentList()"> عرض ملفات هذا القسم فقط
+            </label>
+          </div>
+          <label class="lib-field-lbl">نوع المحتوى:</label>
+          <select id="lib-type-select" class="parent-select" onchange="ParentLib.onTypeChange()"></select>
+          <label class="lib-field-lbl">العنوان:</label>
+          <input id="lib-title-input" type="text" class="parent-input" style="font-size:14px;" placeholder="مثال: كتاب قصص الأنبياء الملوّن">
+          <div id="lib-file-wrap">
+            <label class="lib-field-lbl">اختر الملف من الهاتف:</label>
+            <input id="lib-file-input" type="file" class="parent-input" style="font-size:13px; padding:8px;" onchange="ParentLib.onFilePicked()">
+            <div id="lib-file-info" style="font-size:12px; color:var(--emerald); font-weight:700; text-align:center;"></div>
+          </div>
+          <div id="lib-text-wrap" style="display:none;">
+            <label class="lib-field-lbl">نص الذكر أو المعلومة:</label>
+            <textarea id="lib-text-input" class="parent-input" rows="4" style="font-size:14px; text-align:right; font-family:'Amiri',serif;" placeholder="اكتب الذكر أو الدعاء أو القصة القصيرة هنا..."></textarea>
+          </div>
+          <label class="lib-field-lbl">أو ضع رابط مباشر من الإنترنت (MP3 / MP4 / يوتيوب — اختياري):</label>
+          <input id="lib-url-input" type="url" class="parent-input" style="font-size:13px;" placeholder="https://... (رابط صوت MP3 أو فيديو أو يوتيوب)">
+          <label class="lib-field-lbl">صورة غلاف كبيرة للفيديو/المقطع (لتظهر مثل اليوتيوب — اختياري):</label>
+          <input id="lib-thumb-input" type="file" accept="image/*" class="parent-input" style="font-size:13px; padding:8px;">
+          <button type="button" id="lib-save-btn" class="big-btn" onclick="ParentLib.saveFromForm()">💾 حفظ في ذاكرة التطبيق (بدون إنترنت)</button>
+          <div id="lib-storage-summary" class="lib-storage-summary"></div>
+          <div id="lib-parent-list" class="lib-parent-list"></div>
+        </div>
+
+        <!-- إدارة الأذكار (ولي الأمر فقط يضيف أو يحذف ذكراً) -->
+        <div class="kid-card parent-link-row" style="border:2px solid #10B981;">
+          <div style="font-weight:800; color:var(--emerald); font-size:16px;">📿 إضافة أو حذف ذكر (لولي الأمر فقط)</div>
+          <p style="font-size:12.5px; color:var(--muted); margin:0;">أضف أي ذكر أو دعاء في القسم الذي تريده، وسيظهر فوراً لطفلك بدون إنترنت.</p>
+          <label class="lib-field-lbl">اختر قسم الأذكار:</label>
+          <select id="p-dhikr-cat" class="parent-select">
+            <option value="morning">🌅 أذكار الصباح</option>
+            <option value="evening">🌇 أذكار المساء</option>
+            <option value="sleep">🌙 أذكار النوم</option>
+            <option value="misc">🌸 أذكار متنوعة</option>
+            <option value="daily">☀️ الذكر اليومي</option>
+          </select>
+          <label class="lib-field-lbl">عنوان الذكر (مثال: دعاء الاستيقاظ):</label>
+          <input id="p-dhikr-title" type="text" class="parent-input" style="font-size:14px;" placeholder="عنوان الذكر">
+          <label class="lib-field-lbl">نص الذكر:</label>
+          <textarea id="p-dhikr-text" class="parent-input" rows="3" style="font-size:15px; font-family:'Amiri',serif; text-align:right;" placeholder="اكتب الذكر هنا..."></textarea>
+          <label class="lib-field-lbl">عدد المرات:</label>
+          <input id="p-dhikr-count" type="number" min="1" max="100" value="1" class="parent-input" style="font-size:14px;">
+          <label class="lib-field-lbl">صوت الذكر (اختياري — تسجيلك أو ملف MP3 يعمل أوفلاين):</label>
+          <input id="p-dhikr-audio" type="file" accept="audio/*,.mp3,.m4a,.wav" class="parent-input" style="font-size:13px; padding:8px;">
+          <button type="button" class="big-btn" onclick="KidsApp.addParentDhikr()">➕ إضافة الذكر للقسم</button>
+          <div id="p-dhikr-list" class="lib-parent-list"></div>
+        </div>
+
+        <!-- أصوات سبحتي (ولي الأمر يختار أو يسجّل الصوت لكل ذكر) -->
+        <div class="kid-card parent-link-row" style="border:2px solid #F59E0B;">
+          <div style="font-weight:800; color:var(--emerald); font-size:16px;">🎙️ أصوات سبحتي (لولي الأمر فقط)</div>
+          <p style="font-size:12.5px; color:var(--muted); margin:0;">اختر ملف صوت (MP3 أو تسجيل صوتك) لأي ذكر في سبحتي، وسيشتغل فوراً عندما ينقل الطفل التفاحة بدون إنترنت.</p>
+          <div id="p-subhati-audio-list" class="lib-parent-list"></div>
+        </div>
+
+        <!-- إدارة المهام اليومية (ولي الأمر يضيف أو يحذف المهام) -->
+        <div class="kid-card parent-link-row" style="border:2px solid #0284C7;">
+          <div style="font-weight:800; color:var(--emerald); font-size:16px;">✅ إضافة أو حذف مهامي اليومية (لولي الأمر فقط)</div>
+          <p style="font-size:12.5px; color:var(--muted); margin:0;">أضف مهاماً يومية خاصة بطفلك لتظهر له في قسم «مهامي اليومية».</p>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select id="p-task-icon" class="parent-select" style="width:92px;">
+              <option value="🕌">🕌</option>
+              <option value="📖">📖</option>
+              <option value="❤️">❤️</option>
+              <option value="🤲">🤲</option>
+              <option value="🤝">🤝</option>
+              <option value="🧹">🧹</option>
+              <option value="📚">📚</option>
+              <option value="🦷">🦷</option>
+              <option value="💧">💧</option>
+              <option value="😊">😊</option>
+              <option value="⭐">⭐</option>
+            </select>
+            <input id="p-task-text" type="text" class="parent-input" style="font-size:14px; margin:0; flex:1;" placeholder="مثال: راجعت سورة الإخلاص قبل النوم">
+          </div>
+          <button type="button" class="big-btn" onclick="KidsApp.addParentTask()">➕ إضافة المهمة اليومية</button>
+          <div id="p-task-list" class="lib-parent-list"></div>
+        </div>
+
+        <!-- إدارة كنوز المعرفة (أحاديث / قصة وعبرة / معلومة جديدة) -->
+        <div class="kid-card parent-link-row" style="border:2px solid #8B5CF6;">
+          <div style="font-weight:800; color:var(--emerald); font-size:16px;">🌟 إضافة في «كنوز المعرفة» (لولي الأمر فقط)</div>
+          <label class="lib-field-lbl">اختر القسم:</label>
+          <select id="p-know-cat" class="parent-select">
+            <option value="hadith">📜 أحاديث الرسول ﷺ</option>
+            <option value="lesson">📖 قصة وعبرة</option>
+            <option value="fact">💡 معلومة جديدة</option>
+          </select>
+          <label class="lib-field-lbl">العنوان:</label>
+          <input id="p-know-title" type="text" class="parent-input" style="font-size:14px;" placeholder="مثال: حديث النظافة أو قصة عن الصدق">
+          <label class="lib-field-lbl">النص (الحديث / القصة / المعلومة):</label>
+          <textarea id="p-know-text" class="parent-input" rows="3" style="font-size:14px; font-family:'Amiri',serif; text-align:right;" placeholder="اكتب النص هنا..."></textarea>
+          <label class="lib-field-lbl">الشرح أو العبرة أو المصدر (اختياري):</label>
+          <input id="p-know-extra" type="text" class="parent-input" style="font-size:13.5px;" placeholder="مثال: متفق عليه — أو العبرة من القصة">
+          <button type="button" class="big-btn" onclick="KidsApp.addParentKnowledge()">➕ إضافة إلى كنوز المعرفة</button>
+          <div id="p-know-list" class="lib-parent-list"></div>
+        </div>
+
+        <!-- مسابقات بجائزة (ولي الأمر يضيف الأسئلة ويحدد الجائزة) -->
+        <div class="kid-card parent-link-row" style="border:2px solid #F59E0B;">
+          <div style="font-weight:800; color:var(--emerald); font-size:16px;">🏆 إنشاء مسابقة بجائزة (لولي الأمر فقط)</div>
+          <p style="font-size:12.5px; color:var(--muted); margin:0;">حدّد اسم المسابقة والجائزة (مثال: شوكولاتة، حلوى، نزهة...) ثم أضف الأسئلة (٥ أو ١٠ أسئلة).</p>
+          <label class="lib-field-lbl">اسم المسابقة:</label>
+          <input id="pc-title" type="text" class="parent-input" style="font-size:14px;" placeholder="مثال: مسابقة الجمعة">
+          <label class="lib-field-lbl">الجائزة التي سيربحها الطفل:</label>
+          <input id="pc-prize" type="text" class="parent-input" style="font-size:14px;" placeholder="مثال: قطعة شوكولاتة 🍫 أو حلوى 🍬">
+          <button type="button" class="big-btn gold" onclick="KidsApp.saveContestHeader()">💾 حفظ اسم المسابقة والجائزة</button>
+
+          <hr style="border:none; border-top:1.5px dashed var(--border); margin:8px 0;">
+          <label class="lib-field-lbl">إضافة سؤال جديد للمسابقة:</label>
+          <input id="pc-q" type="text" class="parent-input" style="font-size:14px;" placeholder="اكتب السؤال هنا...">
+          <input id="pc-o0" type="text" class="parent-input" style="font-size:13px;" placeholder="الاختيار الأول">
+          <input id="pc-o1" type="text" class="parent-input" style="font-size:13px;" placeholder="الاختيار الثاني">
+          <input id="pc-o2" type="text" class="parent-input" style="font-size:13px;" placeholder="الاختيار الثالث">
+          <label class="lib-field-lbl">رقم الإجابة الصحيحة:</label>
+          <select id="pc-ans" class="parent-select">
+            <option value="0">الاختيار الأول</option>
+            <option value="1">الاختيار الثاني</option>
+            <option value="2">الاختيار الثالث</option>
+          </select>
+          <button type="button" class="big-btn" onclick="KidsApp.addContestQuestion()">➕ إضافة السؤال للمسابقة</button>
+          <div id="pc-wins-box" class="lib-storage-summary"></div>
+          <div id="pc-q-list" class="lib-parent-list"></div>
+        </div>
+
+        <!-- تخصيص أيقونات الأقسام وإضافة قسم جديد (لولي الأمر فقط) -->
+        <div class="kid-card parent-link-row" style="border:2px solid #EC4899;">
+          <div style="font-weight:800; color:var(--emerald); font-size:16px;">🎨 تخصيص الأيقونات وإضافة قسم جديد</div>
+          <p style="font-size:12.5px; color:var(--muted); margin:0;">غيّر صورة أي أيقونة في الشاشة الرئيسية أو أضف قسماً جديداً بالكامل — يُحفظ أوفلاين على الهاتف.</p>
+
+          <label class="lib-field-lbl">تغيير صورة أيقونة موجودة:</label>
+          <select id="p-icon-target" class="parent-select">
+            <option value="sec-learn">١. هيّا بنا نتعلّم</option>
+            <option value="sec-quran">٢. معلّم القرآن</option>
+            <option value="sec-deen">٣. اعرف دينك</option>
+            <option value="sec-stories">٤. قصص القرآن</option>
+            <option value="sec-dhikr">٥. ذكري وتسبيحي</option>
+            <option value="sec-tasks">٦. مهامي اليومية</option>
+            <option value="sec-knowledge">٧. كنوز المعرفة</option>
+            <option value="sec-quiz">٨. أسئلة ومسابقات</option>
+            <option value="sec-games">٩. ألغاز وألعاب</option>
+            <option value="sec-nasheed">١٠. أناشيد إسلامية</option>
+          </select>
+          <input id="p-icon-file" type="file" accept="image/*" class="parent-input" style="font-size:13px; padding:8px;">
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="big-btn" onclick="KidsApp.saveSectionIconOverride()">🖼️ حفظ الأيقونة الجديدة</button>
+            <button type="button" class="big-btn soft" onclick="KidsApp.resetSectionIconOverride()">استرجاع الأصلية</button>
+          </div>
+
+          <hr style="border:none; border-top:1.5px dashed var(--border); margin:8px 0;">
+          <label class="lib-field-lbl">إضافة قسم جديد على الشاشة الرئيسية:</label>
+          <input id="p-csec-name" type="text" class="parent-input" style="font-size:14px;" placeholder="اسم القسم الجديد (مثال: تجاربي العلمية)">
+          <input id="p-csec-desc" type="text" class="parent-input" style="font-size:13px;" placeholder="وصف قصير (اختياري)">
+          <input id="p-csec-icon" type="file" accept="image/*" class="parent-input" style="font-size:13px; padding:8px;">
+          <button type="button" class="big-btn gold" onclick="KidsApp.addCustomSection()">➕ إضافة القسم الجديد</button>
+          <div id="p-csec-list" class="lib-parent-list"></div>
+        </div>
+
+        <!-- إدارة الرقم السري لولي الأمر -->
+        <div class="kid-card parent-link-row">
+          <div style="font-weight:800; color:var(--emerald); font-size:15px;">🔐 الرقم السري لولي الأمر</div>
+          <input id="parent-new-pin" type="password" inputmode="numeric" maxlength="6" class="parent-input" placeholder="اكتب رقماً سرياً جديداً (٤ إلى ٦ أرقام)">
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="big-btn" onclick="KidsApp.changeParentPin()">حفظ الرقم الجديد</button>
+            <button type="button" class="big-btn soft" onclick="KidsApp.lockParent()">🔒 قفل القسم الآن</button>
+          </div>
+        </div>
+
+        <div class="kid-card parent-link-row" style="border:2px solid #0EA5E9;">
+          <div style="font-weight:800; color:var(--emerald); font-size:15.5px;">📥 تنزيل القرآن والصوتيات للعمل بدون إنترنت</div>
+          <p style="font-size:12.5px; color:var(--muted); margin:0;">اضغط مرة واحدة ليتم حفظ صفحات المصحف وصوت الحصري المعلّم داخل ذاكرة الهاتف ويعمل كل شيء بعدها بدون إنترنت.</p>
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="big-btn" style="font-size:13px;" onclick="KidsApp.showScreen('home-screen'); document.getElementById('first-sync-banner').style.display='block'; OfflineSync.startSync('amma');">تنزيل جزء عمّ + الفاتحة</button>
+            <button type="button" class="big-btn gold" style="font-size:13px;" onclick="KidsApp.showScreen('home-screen'); document.getElementById('first-sync-banner').style.display='block'; OfflineSync.startSync('all');">تنزيل عمّ وتبارك كاملين</button>
+          </div>
+        </div>
+
+        <button type="button" class="big-btn soft" onclick="KidsApp.resetAllProgress()">تصفير النجوم والتقدم</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/quran-teacher.js"></script>
+  <script src="js/parent-library.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/offline-sync.js"></script>
+  <script src="js/app.js"></script>
+  <!-- قارئ الكتاب الملوّن للقصص -->
+  <div id="story-book-modal" class="story-book-overlay" role="dialog" aria-modal="true" aria-label="كتاب القصة الملوّن" style="display:none;">
+    <div class="story-book-card">
+      <div class="sb-top">
+        <span id="sb-book-title" class="sb-title">قصة</span>
+        <button type="button" class="sb-close" onclick="KidsApp.closeStoryBook()" aria-label="إغلاق الكتاب">✖</button>
+      </div>
+      <div id="sb-page-box" class="sb-page"></div>
+      <div class="sb-dots" id="sb-dots"></div>
+      <div class="sb-nav">
+        <button type="button" id="sb-prev-btn" class="big-btn soft" onclick="KidsApp.stepStoryPage(-1)">السابق</button>
+        <span id="sb-page-num" class="sb-page-num">١ / ١</span>
+        <button type="button" id="sb-next-btn" class="big-btn" onclick="KidsApp.stepStoryPage(1)">التالي ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- عارض الملفات بملء الشاشة (PDF / فيديو / صوت / صورة / نص) أوفلاين -->
+  <div id="media-viewer-modal" class="media-viewer-overlay" role="dialog" aria-modal="true" aria-label="عارض المحتوى" style="display:none;">
+    <div class="mv-header">
+      <button type="button" class="mv-close-btn" onclick="ParentLib.closeViewer()" aria-label="إغلاق">➔ إغلاق</button>
+      <div id="mv-title" class="mv-title">عارض المحتوى</div>
+    </div>
+    <div id="mv-body" class="mv-body"></div>
+  </div>
+
+</body>
+</html>
